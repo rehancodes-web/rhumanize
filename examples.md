@@ -49,3 +49,5 @@ added a4 cutting sheets for all 3 card sizes
 **Follow-up (same post):** "use hook 2 and i want it to be more like telling them a problem that they face everyday and that i solved it"
 
 **Lesson:** for posts about something they made: hook, then the reader's everyday problem in a few lines, then "i had it too so i fixed it", then what it is. Problem first, product second.
+
+**Hook rejected:** "everything AI writes for you sounds like AI wrote it" ("the first line sounds kinda weird"). Saying "AI" twice in one line reads clunky. **Lesson:** hooks should sound like something they'd actually say out loud.
