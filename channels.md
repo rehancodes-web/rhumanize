@@ -46,6 +46,7 @@ Read `rules.md` first: it has every habit that pushed scores up in testing and w
 - Don't follow the stock arc of hook, problem, fix, three features, question.
 - Run `check.js` and, if they want detector scores, test the post and log the scores in `detectors.md`.
 - One real detail a stranger wouldn't guess (a number, a mistake, what broke).
+- Keep it short, around 100 to 130 words. One line per point and no repeating an idea, longer versions were rejected as boring even when they passed the detectors.
 - End on what's next or where to get it. A question only if they'd actually ask it, never a default "what do you think?" or "anyone else?".
 - No hashtag block (one or two at most if they ask), no emoji bullets, no "excited/thrilled/humbled".
 - Always a draft for them to post themselves.

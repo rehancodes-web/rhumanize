@@ -149,3 +149,27 @@ its just text files on my computer so i can open them and change whatever
 also its free
 ```
 **Lesson:** the difference as what they like, not a side-by-side.
+
+---
+
+## 7 Dec 2026 · linkedin · shorter version
+
+**Rejected:** the 230-word problems / solution / difference post (it passed the detectors). Their words: "this is very boring / make it shorter and point specific while covering what all stuff i asked you to cover"
+
+**Accepted direction (117 words, ZeroGPT 0%, isgen 0%):**
+```
+ever asked chatgpt to write one email and it starts with "i hope this message finds you well"
+
+cover letters and posts and even whatsapp replies all come out sounding like the same person
+and telling it to sound like you doesnt help since it has no idea how you type
+
+so i made rhumanize
+it read about 1,100 of my old messages and now anything it writes for me sounds like me, no capitals and blah blah and all
+if something sounds off i just say rewrite and it remembers for next time
+
+what i like about it over the humaniser sites is it learned how i type from my own messages
+and its free
+
+github.com/rehancodes-web/rhumanize
+```
+**Lesson:** posts stay short, around 100 to 130 words. One line per point, no backstory padding, no repeating the same idea twice. Passing the detectors isn't enough if it's boring.
