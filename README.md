@@ -52,3 +52,7 @@ no tricks like look-alike letters, hidden characters or fake typos. detectors ch
 ## not for
 
 schoolwork or applications where you have to say you used AI
+
+## license
+
+MIT, use it however you want, just keep the license file in
