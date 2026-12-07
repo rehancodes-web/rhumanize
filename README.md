@@ -61,16 +61,16 @@ anywhere something goes out with your name on it
 2. facts first. before writing anything it looks at what actually happened, the details, the numbers, the changes. never your last chat reply
 3. right shape for the place. `channels.md` has a shape for each one. linkedin gets a hook, an email gets the point in the first line, a commit gets short points
 4. writes as you telling someone, not you asking an AI. no "i want you to" or "so i can" leaking into an email
-5. checks before it goes out. does it read like a prompt, is it just your words pasted back, any stock AI words like delve or seamless, every sentence the same length, would you actually type this on your phone. any fail means a full rewrite
+5. checks before it goes out. does it read like a prompt, is it just your words pasted back, any stock AI words like delve or seamless, every sentence the same length, is it your sentence structure or just AI sentences with your words in them, would you actually type this on your phone. any fail means a full rewrite
 6. remembers. say "rewrite" and the bad draft plus what you wanted go into `examples.md`. new habits go into `voice.md`
 
 ## AI detectors
 
 `detectors.md` has my notes on how they work: perplexity and burstiness scores, zero-shot tests like DetectGPT and Binoculars, trained classifiers like turnitin and pangram, watermarks
 
-they mostly flag text thats too predictable and too even. real details and an uneven rhythm are the least predictable thing you can write, and thats what this does anyway
+i tested it. the first launch post was in my words and all lowercase but written as short tidy sentences, and ZeroGPT and Phrasly both said 100% AI. so i changed one thing at a time and lowercase did nothing, capitals did nothing, line breaks did nothing and my own vocab did nothing either. what changed it was writing it the way i actually type, long bits joined with "and" and "so" instead of one neat sentence per line, and that took ZeroGPT from 100% to 0%. so now rhumanize copies how you build sentences and not just your words. full results are in `detectors.md`
 
-no detector is reliable though. they flag stuff people typed by hand too, especially simple english, so nothing can honestly promise a pass
+no detector is reliable though, Phrasly still flagged the new version. they flag stuff people typed by hand too, especially simple english, so nothing can honestly promise a pass
 
 ## files
 
@@ -80,7 +80,7 @@ no detector is reliable though. they flag stuff people typed by hand too, especi
 | `voice.md` | voice profile, mine is in here, swap in yours |
 | `channels.md` | shape for each place |
 | `examples.md` | rejected drafts and what i actually wanted |
-| `detectors.md` | how AI detectors work |
+| `detectors.md` | how AI detectors work, and real test results |
 | `extract_voice.js` | builds the voice profile from your own chat history |
 | `trigger.js` | loads the skill whenever a message says humanise or humanize |
 

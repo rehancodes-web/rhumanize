@@ -24,10 +24,46 @@ The text gets read as human because it is built the way a person writes, not bec
 | Detector signal | What rhumanize does |
 |---|---|
 | Too predictable (low perplexity) | Use the user's own words and specific facts (names, numbers, sizes, what broke). Specific details are the least predictable part of any text. |
-| Too even (low burstiness) | Mix very short and longer lines, vary how points start, allow a run-on sentence the way the user types. |
-| Stock AI style (classifiers) | Ban the stock words and shapes listed in the `SKILL.md` checks; follow `voice.md` instead. |
+| Too even (low burstiness) | Write in the user's real structure: long streams joined with "and"/"so"/"then", paragraphs that are one run-on thought, inline lists. Not tidy complete sentences of similar length. |
+| Stock AI style (classifiers) | Ban the stock words and shapes listed in the `SKILL.md` checks, plus the post template (hook, problem, fix, features, question); follow `voice.md` instead. |
 | Paraphrase-tool fingerprint | Don't reword AI text sentence by sentence. Rewrite from the facts list, in the user's voice. |
 | Watermarks | Write fresh from facts in the user's voice instead of lightly editing a draft. |
 | Character tricks | Never used. They are detected directly and break the text. |
 
 The honest promise to the user: text that sounds like them and carries real details from their work. That beats every detector signal above, but no tool can guarantee a score.
+
+## Real test, 7 Dec 2026
+
+The first rhumanize LinkedIn post (right vocab, all lowercase, almost no full stops, but written as short tidy sentences, one per line) went through 10 free detectors:
+
+| Detector | Score |
+|---|---|
+| ZeroGPT | 100% AI |
+| Phrasly | 100% AI |
+| Grammarly | 80% AI |
+| Undetectable.ai | 59% AI |
+| isgen | 57% AI |
+| Smodin | "AI-impacted" (exact score paywalled) |
+| JustDone | 0 to 20% AI |
+| QuillBot | 0% AI |
+| Scribbr | 0% AI |
+| Decopy | 0% AI |
+
+GPTZero, Copyleaks (captcha), Sapling, Surfer, Hive and BrandWell couldn't be run without an account or didn't return text results.
+
+### What actually moves the score (ZeroGPT, one change at a time)
+
+| Version | ZeroGPT |
+|---|---|
+| The user's own chat messages, as typed | 0% |
+| A real news paragraph | 0% |
+| The post: tidy sentences, lowercase, their vocab | 100% |
+| Same tidy sentences with normal capitals and full stops | 100% |
+| Same tidy sentences, different line breaks | 100% |
+| Same facts rewritten as their long "and ... and ... so" streams | 0% |
+
+Lowercase, vocab and layout did nothing. Sentence structure was the whole difference: AI writes one clean idea per sentence at an even length, and that pattern is what perplexity and burstiness scores catch, whatever words are inside it.
+
+Phrasly still said 100% on the run-on version and counted the whole thing as a single sentence. Phrasly also sells its own humaniser, and its free checker started asking for a sign-up before the control (the user's own messages) came back, so it's unproven either way.
+
+Takeaway: one detector passing proves little, and some flag almost everything. Write in the user's real structure because that's how they write, and accept that no score is guaranteed.

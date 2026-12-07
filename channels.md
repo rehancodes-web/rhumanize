@@ -36,9 +36,10 @@ No "Generated with Claude Code" or other AI footer.
 
 - Open with a hook in their voice: one lowercase line a stranger relates to or wants to argue with (a common annoyance, a surprising number, a moment), then the thing itself on the next line. Never a stock hook like "Here's what I learned" or "Let that sink in". Offer 2 or 3 hook options above the draft.
 - Aim it wide: who else has this problem, not only the user's own niche (for a tool, list the everyday places it's useful).
-- 3 to 8 short lines, each its own paragraph, lowercase like their chat unless they ask for normal caps.
+- 3 to 6 paragraphs, and each paragraph is one of their run-on streams (see "Sentence structure" in `voice.md`), not a single short sentence. No one-sentence-per-line layout: that scored 100% AI on ZeroGPT even in their vocab. Lowercase like their chat unless they ask for normal caps.
+- Don't follow the stock arc of hook, problem, fix, three features, question. Tell it the way they'd tell a friend, in the order it happened.
 - One real detail a stranger wouldn't guess (a number, a mistake, what broke).
-- End on what's next or a plain question, not a moral or lesson.
+- End on what's next or where to get it. A question only if they'd actually ask it, never a default "what do you think?" or "anyone else?".
 - No hashtag block (one or two at most if they ask), no emoji bullets, no "excited/thrilled/humbled".
 - Always a draft for them to post themselves.
 

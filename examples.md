@@ -55,3 +55,23 @@ added a4 cutting sheets for all 3 card sizes
 **Accepted hook:** "ever read a message and just knew chatgpt wrote it / everyone reading yours knows too", followed by the everyday problem, then "i had the same problem so i fixed it".
 
 **Line rejected:** "\"i hope this message finds you well\" and a dash in every sentence give it away" ("dont make grammatical mistakes like that tho"). **Lesson:** casual is fine, clumsy grammar isn't. Every sentence must read cleanly; no quote-as-subject constructions.
+
+---
+
+## 7 Dec 2026 · linkedin · detector test
+
+**Caught (100% on ZeroGPT and Phrasly, 80% Grammarly):** the launch post, in their vocab and lowercase, but each line a short complete sentence:
+```
+ever read a message and just knew chatgpt wrote it
+everyone reading yours knows too
+i had the same problem so i fixed it
+```
+
+**What they asked:** "why did we get caught by so many even though youre using my vocab / is it the structure we're using to write it?"
+
+**Answer, from testing:** yes. The same facts written as one of their streams scored 0% on ZeroGPT:
+```
+so i was making a board game called 4 degrees and every time i got chatgpt or claude to write the github summaries for it they sounded nothing like me and when i told it to use my words it literally just pasted my own prompt back in as the commit
+```
+
+**Lesson:** vocab is the easy part. Write in their structure: long "and ... so ... then" streams, one paragraph per thought, inline lists, no one-line-per-sentence posts.

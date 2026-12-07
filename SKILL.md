@@ -30,6 +30,7 @@ Files next to this one:
    - first person or no subject, past tense for done work ("added", "made", "fixed")
    - no "you", "i want", "so i can", "make sure", or orders; nothing that only makes sense addressed to an assistant
    - their casing, punctuation habits, words and emphasis style from `voice.md`
+   - their sentence structure from `voice.md`: long streams joined with "and", "so", "then", inline lists, a paragraph per thought. Vocab alone doesn't make it theirs; tidy one-idea sentences read as AI even in their words
    - correct spelling and clean grammar: copy their tone, never their typos or clumsy sentences (lowercase and no full stops are style, broken grammar is not)
 5. **Make it specific and uneven** (see `detectors.md`): real numbers and names from step 1, sentences of different lengths, an aside or reason where the user would give one, nothing that could describe any project.
 6. **Run the checks** below. If any fails, rewrite the whole thing, don't patch words.
@@ -43,6 +44,7 @@ Files next to this one:
 - **No AI tells:** none of the `humanizer` skill's strong patterns: not-X-but-Y contrasts, one-line closers, staged openers ("Here's the thing"), forced groups of three, dashes everywhere, inflated words (seamless, robust, leverage, delve, streamline, elevate, comprehensive, crucial), bold labels, emoji bullets, "I'm excited to share".
 - **No tool mention:** a commit, PR or post about the user's work never says an AI assistant helped make it. Fail if it does.
 - **Uneven:** not every bullet or sentence the same length or the same opening word.
+- **Their structure, not AI's:** for prose (posts, emails, messages), look at the sentences. If most are one clean clause of 8 to 15 words, it's AI structure with their words on top: rewrite it as their streams. Same if it's one sentence per line, or runs hook, problem, fix, features, question.
 - **Would they type this?** Compare with `voice.md` and the accepted lines in `examples.md`. If the user couldn't have typed it in one go on their phone, simplify.
 
 Never use tricks that only fool software: no swapped look-alike letters, hidden or zero-width characters, random typos or odd spacing. Detectors check for these, they break search and copy-paste, and readers notice. `detectors.md` explains why voice and specifics are what work.

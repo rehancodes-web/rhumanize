@@ -40,3 +40,18 @@ leverage · seamless · robust · streamline · delve · utilize · comprehensiv
 ## What went wrong before
 
 - Copying their chat sentences made it read like a prompt to Claude ("so i know what card is what"). Use their words, not their request sentences.
+
+## Sentence structure (the part detectors actually read)
+
+*Found 7 Dec 2026 by testing on ZeroGPT: the same facts in their words scored 100% AI when written as tidy separate sentences, and 0% when written the way they really type. Vocab, lowercase and missing full stops didn't change the score at all. The structure did.*
+
+- They think in long streams, not neat sentences. One thought runs into the next with "and", "so", "then", "like", "and then": "i was making a board game and every time i got it to write the summaries they sounded nothing like me and when i told it to use my words it just pasted my prompt back"
+- A paragraph is often one sentence. A new paragraph is a new topic, not a new sentence.
+- Lists come out inline, strung with "and" or "like", not as tidy groups of three: "like no capitals and barely any full stops and me saying blah blah way too much"
+- They repeat a word instead of reaching for a synonym ("my words ... my own prompt ... my old messages")
+- Small fillers sit in the middle of thoughts: "literally", "just", "like", "kinda", "or whatever", "and all"
+- No setup lines, no punchline lines, no line that exists only to sound good
+
+What AI does instead, and what gets caught: every sentence a complete clause of 8 to 15 words, one idea each, cleanly closed, then the next one. Lowercase doesn't hide that. Neither does swapping in their vocab.
+
+Grammar stays clean inside the stream: run-ons joined with "and" are fine, broken clauses and typos aren't.
