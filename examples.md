@@ -75,3 +75,38 @@ so i was making a board game called 4 degrees and every time i got chatgpt or cl
 ```
 
 **Lesson:** vocab is the easy part. Write in their structure: long "and ... so ... then" streams, one paragraph per thought, inline lists, no one-line-per-sentence posts.
+
+---
+
+## 7 Dec 2026 · linkedin · final post
+
+**Flagged (ZeroGPT 100%, isgen 65%):** a version that added
+```
+so i kept changing one thing at a time ... it was how the sentences were built, all short and neat with one idea each, which is not how anyone actually types
+also a study this year found that humaniser sites change or drop a number or a name in 35 to 65% of the documents they rewrite
+```
+Explaining, a contrast and a study stat. The personal paragraphs around them passed.
+
+**Also wrong:** "literally" got put in their mouth. They never type it.
+
+**What they asked:** "rewrite the readme and linkedin posts like me one final time / it has to be completely like me"
+
+**Final (ZeroGPT 0%, isgen 0%, Undetectable 1%):**
+```
+ever read a message and just knew chatgpt wrote it
+everyone reading yours knows too
+
+i was making a board game called 4 degrees and every time i got chatgpt or claude to write the github summaries for it they sounded nothing like me
+and when i told it to use my words it just pasted my own prompt back in as the commit
+
+so i made a skill called rhumanize
+it goes through my old messages, about 1,100 of them, and learns how i actually type
+like no capitals and barely any full stops and me saying blah blah way too much and all that stuff
+then anything it writes for me like emails or posts or whatever comes out sounding like me
+
+the part i like the most is when something sounds off i just say rewrite and it remembers what was wrong so it doesnt do it again
+
+its free on github if anyone wants to try it with their own messages
+github.com/rehancodes-web/rhumanize
+```
+**Lesson:** one thought per line like their chat, say what happened, features as "the part i like the most", no explaining, no stats, no detector talk.

@@ -1,32 +1,36 @@
 # rhumanize
 
-**makes chatgpt or claude write like you. not like "a human", like *you***
+makes chatgpt or claude write like you
+like actually you, the way you type
 
-ever read a message and just knew chatgpt wrote it? it opens with "i hope this message finds you well" and has a dash in every sentence. you use AI to save time, then spend ages rewriting it so it sounds like you
+ever read a message and just knew chatgpt wrote it
+it starts with "i hope this message finds you well" and theres a dash in every sentence
+you use ai to save time and then spend ages rewriting it so it sounds like you
 
-most humanisers fix that by running the text through a paraphraser until a detector stops complaining. what comes out sounds like nobody. rhumanize learns how you actually type from your own messages, and writes like that from the start
+rhumanize goes through your own old messages and learns how you type, and then anything it writes for you comes out like that from the start
 
 ## how its different
 
-there are two kinds of tool out there right now. humaniser sites like Undetectable, StealthGPT and WriteHuman, and the newer "write in my style" features like Grammarly's voice profiles and ChatGPT's writing style setting. heres how they compare
+there are kinda two types of tools for this rn
+humaniser sites like undetectable, stealthgpt and writehuman, and the newer "write in my style" stuff like grammarly voice profiles and the chatgpt writing style setting
 
-| | humaniser sites | Grammarly voice / ChatGPT style | rhumanize |
+| | humaniser sites | grammarly voice / chatgpt style | rhumanize |
 |---|---|---|---|
-| whose voice | a generic "human" style, same for everyone | yours, from a 200+ word sample (Grammarly) or your connected accounts (ChatGPT) | yours, from every message you've typed. 1,100 of mine |
-| what it copies | nothing, it swaps words until the score drops | tone and style | your words *and* how you build sentences, measured (see below) |
-| your facts | a 2026 audit found 11 paid humanisers changed or dropped a number, name or date in 35 to 65% of documents | rewrites your text, no check | writes from a list of facts and `check.js` fails if a number or link goes missing |
-| learns when you say no | no, every run starts from zero | you can edit the profile | every rejected draft and why goes into `examples.md` and it doesnt do it again |
-| checks its own work | shows you a detector score | no | `check.js` compares the draft to your own numbers, on your computer |
-| can you see the profile | no | inside their app | plain text files you can read and edit |
+| whose voice | a "human" style thats the same for everyone | yours, from one 200+ word sample (grammarly) or your connected accounts (chatgpt) | yours, from every message you typed, about 1,100 for me |
+| what it copies | nothing, it swaps words till the score drops | tone and style | your words and how you put sentences together |
+| your facts | a 2026 study found 11 paid humanisers changed or dropped a number, name or date in 35 to 65% of documents | no check | `check.js` fails the draft if a number or link from your facts goes missing |
+| when you say no | starts from zero every time | you can edit the profile | every draft you rejected and why goes in `examples.md` so it doesnt do it again |
+| can you see the profile | no | inside their app | plain text files, open them and change whatever |
 | when it runs | copy, paste, click | inside their app | by itself whenever something gets written for you, or say "humanise this" |
-| tricks | some hide characters or swap letters | no | none, those get caught and wreck the text |
-| cost | monthly plan, word limits | part of their paid plans | free, MIT |
+| tricks | some hide characters or swap letters | no | none, those get caught and mess up the text |
+| cost | monthly plan and word limits | part of their paid plans | free, MIT |
 
-your voice profile, samples and checks stay on your computer. the only thing that sees your text is the AI you were already using
+your voice profile, samples and checks stay on your computer, the only thing that sees your text is the ai you were already using
 
 ## what it actually looks like
 
-i asked for a commit message for some card sheets i made. first try, normal AI voice:
+i asked for a commit message for some card sheets i made for my board game
+first try was normal ai voice:
 
 ```
 A4 cutting sheets for each card size; rebuild all print files
@@ -36,7 +40,8 @@ at actual size on one side of the sheet, 2 mm apart, labelled
 'N front' / 'N back'. Print files and component book re-exported.
 ```
 
-second try, it just pasted my own request back, so it read like a prompt i sent. i said so, it saved that, and now it writes like this:
+second try it just pasted my own request back so it read like a prompt i sent
+i told it that, it saved it, and now it writes like this:
 
 ```
 added a4 cutting sheets for all 3 card sizes
@@ -47,15 +52,15 @@ added a4 cutting sheets for all 3 card sizes
 - 68x93.5 cards turned sideways so 6 fit on a sheet instead of 4
 ```
 
-all three tries and what was wrong with each are in `examples.md`. thats the memory it learns from
+all 3 tries and whats wrong with each one are in `examples.md`, thats what it learns from
 
-## where its useful
+## where you can use it
 
 anywhere something goes out with your name on it
 
-- emails, to a teacher, a client, a company, anyone
+- emails to a teacher, a client, a company, whoever
 - linkedin and X posts, captions, bios
-- cover letters and job applications (where AI is allowed)
+- cover letters and job applications (where ai is allowed)
 - whatsapp, slack and discord replies
 - cold DMs and outreach
 - product descriptions, newsletters, blog posts
@@ -63,58 +68,58 @@ anywhere something goes out with your name on it
 
 ## how it works
 
-1. learns your voice. `extract_voice.js` reads only the messages you typed in your chat history and works out how you write: how often you use capitals, full stops, commas, which words you lean on, which words you never use. it also measures how you build sentences, how long they run and how uneven they are. mine came out at 82% lowercase, full stops in 2% of messages, apostrophes in 4% ("dont", "theyre"), and sentence lengths all over the place. that goes into `voice.md` and `voice_profile.json`
-2. facts first. before writing anything it looks at what actually happened, the details, the numbers, the changes. never your last chat reply
-3. right shape for the place. `channels.md` has a shape for each one. linkedin gets a hook, an email gets the point in the first line, a commit gets short points
-4. writes as you telling someone, not you asking an AI. no "i want you to" or "so i can" leaking into an email
-5. checks before it goes out. does it read like a prompt, is it just your words pasted back, would you actually type this on your phone. then `check.js` runs the measurable stuff, see below. any fail means a full rewrite
-6. remembers. say "rewrite" and the bad draft plus what you wanted go into `examples.md`. new habits go into `voice.md`
+1. it reads only the messages you typed and works out how you type, like how often you use capitals and full stops, which words you use a lot and which ones you never use, how long your lines are and all. mine came out at 82% lowercase, full stops in 2% of messages and apostrophes in 4% ("dont", "theyre"). that goes into `voice.md` and `voice_profile.json`
+2. before writing anything it looks at what actually happened, the details and numbers and stuff, never just your last reply
+3. it picks the shape for where its going, linkedin, email, commit etc, those are in `channels.md`
+4. it writes it like youre telling someone what you did, so no "i want you to" or "so i can" ends up in an email
+5. it checks the draft and runs `check.js` on it, anything that fails gets rewritten from scratch
+6. when you say rewrite it saves the bad draft and what you wanted in `examples.md` and new habits go in `voice.md`
 
 ## check.js
 
-`node check.js draft.txt --facts facts.txt` checks a draft against your own numbers and prints what failed and why
+`node check.js draft.txt --facts facts.txt` checks a draft against your own numbers on your computer
 
-- structure: how many sentences sit in the 8 to 15 word range AI loves, compared to you
-- rhythm: how uneven the sentence lengths are. people bounce around, AI stays level
-- layout: paragraphs that are stacks of short one-line sentences
-- casing and punctuation compared to how you type
-- stock words (delve, seamless, thrilled...), long dashes, not-X-but-Y lines, neat lists of three, a "what do you think?" at the end
-- facts: every number, link and "quoted" name from your facts list has to still be there
+- **fails** if theres stock ai words (delve, seamless, thrilled and all that) or if a number, link or "quoted" name from your facts list went missing
+- **warns** about long dashes, "its not X its Y" lines, neat lists of three, a "what do you think?" at the end, and sentence lengths that are way more even than how you type
+- casing and punctuation get compared to yours, `--formal` skips that for proper emails, and bullet points like in commits get left out of the rhythm stuff
 
-i ran it on my own two launch posts. the one ZeroGPT called 100% AI failed 4 checks (structure, rhythm, layout, stock words). the one ZeroGPT called 0% passed all of them. thats only two posts so its not proof of anything, but it catches the exact thing that got caught
+i tested it on my own 22 longest messages and none of them fail, so it shouldnt go off on stuff you actually typed
 
-bullet lists like commit messages get left out of the rhythm checks, and `--formal` skips the casing ones for proper emails
+## what i found testing it on ai detectors
 
-## AI detectors
+- my first post about this was in my words and all lowercase and zerogpt and phrasly still said 100% ai, grammarly said 80%
+- one of my own messages typed exactly how i sent it got 0% on zerogpt
+- zerogpt is all over the place tho, adding one comma took part of a post from 38% to 66%
+- any line explaining how ai detectors work pushed it to 100%, and so did lines like "it wasnt the words, it was how the sentences were put together"
+- once the post was just me saying what happened, zerogpt said 0%, isgen 0% and undetectable 1%
+- phrasly flagged everything i tried, and it sells its own humaniser so make of that what you want
 
-`detectors.md` has my notes on how they work: perplexity and burstiness scores, zero-shot tests like DetectGPT and Binoculars, trained classifiers like turnitin and pangram, watermarks
-
-i tested it. the first launch post was in my words and all lowercase but written as short tidy sentences, and ZeroGPT and Phrasly both said 100% AI. so i changed one thing at a time and lowercase did nothing, capitals did nothing, line breaks did nothing and my own vocab did nothing either. what changed it was writing it the way i actually type, long bits joined with "and" and "so" instead of one neat sentence per line, and that took ZeroGPT from 100% to 0%. so now rhumanize copies how you build sentences and not just your words. full results are in `detectors.md`
-
-no detector is reliable though, Phrasly still flagged the new version. they flag stuff people typed by hand too, especially simple english, so nothing can honestly promise a pass
+so no detector is reliable and nothing can promise you a pass
+rhumanize doesnt use tricks like hidden characters, it just writes how you write
+all the scores are in `detectors.md`
 
 ## files
 
 | file | what it is |
 |---|---|
 | `SKILL.md` | the steps it follows |
-| `voice.md` | voice profile, mine is in here, swap in yours |
-| `channels.md` | shape for each place |
-| `examples.md` | rejected drafts and what i actually wanted |
-| `detectors.md` | how AI detectors work, and real test results |
+| `voice.md` | the voice profile, mine is in here so swap in yours |
+| `channels.md` | the shape for each place |
+| `examples.md` | drafts i said no to and what i actually wanted |
+| `detectors.md` | how ai detectors work and all my test scores |
 | `extract_voice.js` | builds the voice profile from your own chat history |
 | `check.js`, `structure.js` | checks a draft against your profile before it goes out |
-| `trigger.js` | loads the skill when you say "humanise this" or "make it sound like me" (not when you just mention a humaniser) |
+| `trigger.js` | loads the skill when you say "humanise this" or "make it sound like me", not when you just mention a humaniser |
 
 ## setup
 
-the full version, with auto-learning and the "humanise" trigger, runs in claude code since thats where the skill folder and chat history live
+the full thing with the auto learning and the "humanise" trigger runs in claude code since thats where the skill folder and chat history are
 
 1. copy this folder into `~/.claude/skills/rhumanize`
-2. run `node extract_voice.js` in it (needs node). it reads only the messages you typed from `~/.claude/projects` and writes `voice_stats.md`, `voice_samples.md` and `voice_profile.json`. those stay on your computer and are in `.gitignore`. pasted briefs and code get left out so only your actual typing counts
+2. run `node extract_voice.js` in it (needs node). it reads only the messages you typed from `~/.claude/projects` and makes `voice_stats.md`, `voice_samples.md` and `voice_profile.json`. pasted briefs and code get left out so its only your actual typing, and all 3 files stay on your computer (theyre in `.gitignore`)
 3. type `/rhumanize learn` and it rewrites `voice.md` from them
-4. thats it. it kicks in whenever something gets typed for you. `/rhumanize <text>` rewrites anything on demand
-5. optional, so it sticks every session: add one line to `~/.claude/CLAUDE.md` saying to load rhumanize whenever something gets typed for you, and add `trigger.js` as a hook in `~/.claude/settings.json`:
+4. thats it, it kicks in whenever something gets typed for you, and `/rhumanize <text>` rewrites anything you give it
+5. optional, so it sticks every session: add a line to `~/.claude/CLAUDE.md` saying to load rhumanize whenever something gets typed for you, and add `trigger.js` as a hook in `~/.claude/settings.json`:
 
 ```json
 "hooks": {
@@ -124,18 +129,18 @@ the full version, with auto-learning and the "humanise" trigger, runs in claude 
 }
 ```
 
-with chatgpt, paste `SKILL.md`, `voice.md` and `channels.md` into a project or custom instructions. no trigger or auto-learning there, so update `voice.md` yourself
+for chatgpt, paste `SKILL.md`, `voice.md` and `channels.md` into a project or custom instructions. theres no trigger or auto learning there so you update `voice.md` yourself
 
-`voice.md` and `examples.md` in here are mine, built from about 1,100 of my messages. replace them with yours or itll write like me
+`voice.md` and `examples.md` in here are mine, from about 1,100 of my messages, so replace them with yours or itll write like me
 
 ## not for
 
-schoolwork or applications where you have to say you used AI
+schoolwork or applications where you have to say you used ai
 
 ## sources for the comparison
 
-- Grammarly voice profiles: [support.grammarly.com](https://support.grammarly.com/hc/en-us/articles/38552339652109)
-- ChatGPT writing style setting: [pcworld.com](https://www.pcworld.com/article/3229378/)
+- grammarly voice profiles: [support.grammarly.com](https://support.grammarly.com/hc/en-us/articles/38552339652109)
+- chatgpt writing style setting: [pcworld.com](https://www.pcworld.com/article/3229378/)
 - humanisers changing facts: [Humanized but Still True? (arxiv, 2026)](https://arxiv.org/pdf/2611.00359)
 - detectors catching humanised text: [DAMAGE (arxiv, 2025)](https://arxiv.org/abs/2501.03437)
 

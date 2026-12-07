@@ -33,19 +33,22 @@ const segs = segments(prose);
 const allSegs = segments(draft.split('\n').filter(l => !isLink(l)).map(l => l.replace(/^\s*([-*•]|\d+[.)])\s+/, '')).join('\n'));
 const st = structure(segs);
 const paras = prose.split(/\n\s*\n/).filter(p => p.trim());
-const oneLiners = paras.filter(p => p.trim().split('\n').length > 1 && p.trim().split('\n').every(l => words(l) <= 16)).length;
+// these are warnings, not fails: tested on the user's own 22 longest messages, real typing lands in
+// the same range as a post detectors flagged, so rhythm numbers alone can't prove who wrote something.
+// the limits sit where 90% of the user's real messages pass
+const evenParas = paras.filter(p => { const ls = p.trim().split('\n'); return ls.length > 2 && ls.every(l => words(l) >= 8 && words(l) <= 15); }).length;
 if (st.count < 4) {
   res('info', 'structure', `only ${st.count} sentence(s), too short to judge rhythm`);
 } else {
-  const tidyMax = Math.min(0.5, P.tidyShare + 0.15);
+  const tidyMax = Math.max(0.6, P.tidyShare + 0.3);
   if (st.tidyShare > tidyMax)
-    res('fail', 'structure', `${Math.round(100 * st.tidyShare)}% of sentences are 8 to 15 words (yours: ${Math.round(100 * P.tidyShare)}%). that's the even, one-idea-per-sentence AI shape. join some into longer "and ... so ..." streams`);
-  else res('pass', 'structure', `${Math.round(100 * st.tidyShare)}% of sentences in the 8 to 15 word zone (limit ${Math.round(100 * tidyMax)}%)`);
-  if (st.spread < 0.5)
-    res('fail', 'rhythm', `sentence lengths too even (spread ${st.spread.toFixed(2)}, yours ${P.spread.toFixed(2)}). mix one long run-on with a few short bits`);
-  else res('pass', 'rhythm', `spread ${st.spread.toFixed(2)} (needs 0.5+, yours ${P.spread.toFixed(2)})`);
-  if (oneLiners >= 2)
-    res('fail', 'layout', `${oneLiners} paragraphs are stacks of short one-line sentences. write each paragraph as one flowing thought`);
+    res('warn', 'structure', `${Math.round(100 * st.tidyShare)}% of sentences are 8 to 15 words (yours: ${Math.round(100 * P.tidyShare)}%). lots of neat one-idea sentences, the AI shape`);
+  else res('pass', 'structure', `${Math.round(100 * st.tidyShare)}% of sentences in the 8 to 15 word zone (warns over ${Math.round(100 * tidyMax)}%)`);
+  if (st.spread < 0.4)
+    res('warn', 'rhythm', `sentence lengths very even (spread ${st.spread.toFixed(2)}, yours ${P.spread.toFixed(2)})`);
+  else res('pass', 'rhythm', `spread ${st.spread.toFixed(2)} (warns under 0.4, yours ${P.spread.toFixed(2)})`);
+  if (evenParas)
+    res('warn', 'layout', `${evenParas} paragraph(s) where every line is a neat 8 to 15 word sentence`);
 }
 
 // ---------- voice: casing and punctuation habits ----------

@@ -67,3 +67,39 @@ Lowercase, vocab and layout did nothing. Sentence structure was the whole differ
 Phrasly still said 100% on the run-on version and counted the whole thing as a single sentence. Phrasly also sells its own humaniser, and its free checker started asking for a sign-up before the control (the user's own messages) came back, so it's unproven either way.
 
 Takeaway: one detector passing proves little, and some flag almost everything. Write in the user's real structure because that's how they write, and accept that no score is guaranteed.
+
+## Second round, 7 Dec 2026 (later the same day)
+
+### ZeroGPT is unstable
+
+| Test | ZeroGPT |
+|---|---|
+| The post that scored 0% earlier, run again | 0% |
+| Its first 4 paragraphs on their own | 38% |
+| Same 4 paragraphs with one comma added | 66% |
+| One of the user's own messages, typed as sent, one thought per line | 0% |
+
+Cutting a passing post short or adding one comma swings the score by 30 points or more. Don't treat any single ZeroGPT number as a verdict.
+
+### What got flagged
+
+A longer post added a paragraph explaining what the detectors caught ("it was how the sentences were built ...") and a study statistic. Results: ZeroGPT 100%, isgen 65%, Decopy 14% (verdict human, but those two paragraphs marked "mixed"), Undetectable 29% (human), QuillBot 0%. isgen and ZeroGPT both highlighted only the detector story and the statistic; the personal story paragraphs came out clean.
+
+Every version with any line about detector scores went to 100% on ZeroGPT, including one with no contrast and no explaining. Without that line the same post scored 16%, then 0% once the feature line was told as "the part i like the most is ...".
+
+### Final post scores
+
+| Detector | Final post | First post (round 1) |
+|---|---|---|
+| ZeroGPT | 0% | 100% |
+| isgen | 0% (100% human) | 57% |
+| Undetectable.ai | 1% (human) | 59% |
+| QuillBot | not rerun (0% on both earlier versions) | 0% |
+| Grammarly | needs a sign-up now | 80% |
+| Phrasly | needs a sign-up now, flagged every version tried | 100% |
+
+### check.js calibration
+
+The first version of `check.js` failed 9 of the user's own 22 longest messages on rhythm and structure. Their real typing sits in the same range as the flagged post, so those checks are now warnings with limits that 90% of their real messages pass. Fails are only for stock words and missing facts.
+
+Takeaway: content matters as much as shape. Tell what happened, skip the explaining, the stats and the meta talk about AI, and check against more than one detector.

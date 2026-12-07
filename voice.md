@@ -43,17 +43,25 @@ leverage · seamless · robust · streamline · delve · utilize · comprehensiv
 
 - Copying their chat sentences made it read like a prompt to Claude ("so i know what card is what"). Use their words, not their request sentences.
 
-## Sentence structure (the part detectors actually read)
+## Sentence structure
 
-*Found 7 Dec 2026 by testing on ZeroGPT: the same facts in their words scored 100% AI when written as tidy separate sentences, and 0% when written the way they really type. Vocab, lowercase and missing full stops didn't change the score at all. The structure did.*
+*Rewritten 7 Dec 2026 after more testing. The earlier note here said they write in long run-on paragraphs; their real messages show something else.*
 
-- They think in long streams, not neat sentences. One thought runs into the next with "and", "so", "then", "like", "and then": "i was making a board game and every time i got it to write the summaries they sounded nothing like me and when i told it to use my words it just pasted my prompt back"
-- A paragraph is often one sentence. A new paragraph is a new topic, not a new sentence.
-- Lists come out inline, strung with "and" or "like", not as tidy groups of three: "like no capitals and barely any full stops and me saying blah blah way too much"
-- They repeat a word instead of reaching for a synonym ("my words ... my own prompt ... my old messages")
-- Small fillers sit in the middle of thoughts: "literally", "just", "like", "kinda", "or whatever", "and all"
-- No setup lines, no punchline lines, no line that exists only to sound good
+How they actually lay things out (from their 22 longest messages):
+- one thought per line, a new line instead of a full stop: "make it pass more detectors / see what weak points we have / where we're lagging behind"
+- lines are uneven: a 3-word line, then a 20-word line joined with "and" / "then" / "so", then a short one again (median 6 words, but 90th percentile 16)
+- lines are often fragments or plain statements, not tidy complete sentences: "so i made a skill called rhumanize", "everyone reading yours knows too"
+- lists come out inline with "and" or "like", not as neat groups of three: "like no capitals and barely any full stops and me saying blah blah way too much and all that stuff"
+- they repeat a word instead of reaching for a synonym
+- they say what happened, they don't explain or analyse it
 
-What AI does instead, and what gets caught: every sentence a complete clause of 8 to 15 words, one idea each, cleanly closed, then the next one. Lowercase doesn't hide that. Neither does swapping in their vocab.
+Words they really use for filler: like, and all, stuff, whatever, kinda, a lot, tho, rn. Words they never type: literally, lol, basically (once), ngl, idk.
 
-Grammar stays clean inside the stream: run-ons joined with "and" are fine, broken clauses and typos aren't.
+What reads as AI even in their words (tested on ZeroGPT, isgen and Decopy):
+- explaining how something works or why it happened ("it was how the sentences were built, all short and neat with one idea each")
+- "it wasnt X, it was Y" lines, even casual ones
+- quoting a study or a statistic in a personal post
+- talking about AI detectors at all: every version with a line about detector scores went to 100% on ZeroGPT
+- product-pitch lines ("it remembers what was wrong so it doesnt happen again") pass when told as them ("the part i like the most is when ...")
+
+Grammar stays clean: no typos, no broken clauses. Lowercase, no full stops and run-ons joined with "and" are their style, not mistakes.
