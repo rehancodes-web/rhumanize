@@ -1,0 +1,37 @@
+# Rejected drafts and what the user wanted
+
+Newest at the bottom. Add a pair every time the user says "rewrite" or changes a draft.
+
+---
+
+## 7 Dec 2026 · commit · 4 Degrees a4 sheets
+
+**Rejected (1):** written in Claude's normal voice.
+```
+A4 cutting sheets for each card size; rebuild all print files
+
+Three A4 PDFs in a4/ (64x88, 68x93.5, 96x132 mm) place every card side
+at actual size on one side of the sheet, 2 mm apart, labelled
+'N front' / 'N back'. Print files and component book re-exported.
+```
+**What was wrong:** didn't sound like them at all.
+
+**Rejected (2):**
+```
+made a4 cutting sheets for every card size
+
+put all the cards from the size folders onto a4 sheets with a very little gap so i can cut them with ease, everything on just ONE side, each card labelled like 1 front 1 back so i know what card is what. also rebuilt all the print files and the component book
+```
+**What was wrong (their words):** "this still looks like a prompt i sent to you. i want it to be like i typed the github summary myself"
+
+**Accepted:**
+```
+added a4 cutting sheets for all 3 card sizes
+
+- 64x88, 68x93.5 and 96x132 cards laid out at actual size on a4, one side only
+- 2mm gap between cards so theyre easy to cut
+- label under every card (1 front, 1 back etc)
+- 68x93.5 cards turned sideways so 6 fit on a sheet instead of 4
+- re-exported all the print files and the component book, no design changes
+```
+**Lesson:** their words, not their request sentences. A commit is a log of what got done.

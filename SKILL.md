@@ -1,0 +1,56 @@
+---
+name: rhumanize
+description: Write anything that goes out under the user's name (GitHub commit messages, PR titles and descriptions, release notes, LinkedIn posts, emails, replies) so it reads like they typed it themselves, in their own vocab learned from chat, as a real summary of the work. Use every time Claude writes a commit, PR or post for the user, or when they type /rhumanize. "/rhumanize learn" rebuilds the voice profile from their chats.
+---
+
+# rhumanize
+
+Make text under the user's name read like they wrote it. The goal is that a reader, or an AI detector, sees what it actually is: the user's own words about their own work.
+
+Files next to this one:
+- `voice.md`: the user's voice profile. Read it every time.
+- `channels.md`: the shape for each place (commit, PR, LinkedIn, email, reply).
+- `examples.md`: drafts the user rejected and what they wanted instead. The newest pairs matter most.
+- `detectors.md`: how AI detectors work and what each check below is protecting against.
+- `extract_voice.js`: pulls the user's own messages from the Claude transcripts to rebuild `voice.md`.
+
+## Writing something (default)
+
+1. **Facts first.** Look at what actually happened: the diff (`git diff --stat`, `git diff`), the files, the task in this chat. List the concrete facts: what was made or changed, sizes, counts, names, why. Never use the user's last chat reply as the text ("yes push it" is not a summary).
+2. **Load the voice.** Read `voice.md` and the last 5 pairs in `examples.md`.
+3. **Pick the shape** from `channels.md`.
+4. **Write it as the user logging or posting, not asking.** Their chat is mostly instructions to Claude. Text under their name is them telling a reader what they did. So:
+   - first person or no subject, past tense for done work ("added", "made", "fixed")
+   - no "you", "i want", "so i can", "make sure", or orders; nothing that only makes sense addressed to an assistant
+   - their casing, punctuation habits, words and emphasis style from `voice.md`
+   - correct spelling: copy their tone, never their typos
+5. **Make it specific and uneven** (see `detectors.md`): real numbers and names from step 1, sentences of different lengths, an aside or reason where the user would give one, nothing that could describe any project.
+6. **Run the checks** below. If any fails, rewrite the whole thing, don't patch words.
+7. **Trailers stay.** Keep any commit co-author line the session requires, after a blank line.
+
+## Checks (all must pass)
+
+- **Not a prompt:** read it as a stranger. Does any line sound like it's talking to an assistant or giving orders? Fail.
+- **Not an echo:** is it mostly the user's own chat wording pasted back? Fail. Reuse single words and phrases, not sentences.
+- **Real summary:** does every line state something that actually happened, from step 1? Cut anything vague.
+- **No AI tells:** none of the `humanizer` skill's strong patterns: not-X-but-Y contrasts, one-line closers, staged openers ("Here's the thing"), forced groups of three, dashes everywhere, inflated words (seamless, robust, leverage, delve, streamline, elevate, comprehensive, crucial), bold labels, emoji bullets, "I'm excited to share".
+- **Uneven:** not every bullet or sentence the same length or the same opening word.
+- **Would they type this?** Compare with `voice.md` and the accepted lines in `examples.md`. If the user couldn't have typed it in one go on their phone, simplify.
+
+Never use tricks that only fool software: no swapped look-alike letters, hidden or zero-width characters, random typos or odd spacing. Detectors check for these, they break search and copy-paste, and readers notice. `detectors.md` explains why voice and specifics are what work.
+
+## When the user says "rewrite" or edits a draft
+
+Append the pair to `examples.md` (date, channel, rejected draft, their words about what was wrong, the version they accepted). If it shows a new habit, add it to `voice.md`. Then rewrite.
+
+## /rhumanize learn
+
+Run `node extract_voice.js` from this folder. It reads only the user's own typed messages from `~/.claude/projects/**/*.jsonl` (no tool output, pasted text or system text) and writes `voice_stats.md` and `voice_samples.md` here. Read both, update `voice.md` (keep the hand-written rules, refresh the numbers and word lists), and tell the user what changed. Everything stays on this computer; never send the samples anywhere.
+
+## /rhumanize <text or file>
+
+Rewrite the given text in the user's voice using the steps above. Return only the final text unless they ask for notes.
+
+## Scope
+
+For the user's own content: commits, PRs, posts, emails, messages, project docs. Not for coursework, exams or applications where the rules require declaring AI help; say so if asked.
