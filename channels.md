@@ -10,9 +10,9 @@ Fill every shape in the user's voice (`voice.md`). These are shapes, not wording
 - <fact with a number or name>
 - <fact, with a short reason if there is one>
 - <only as many points as there were real changes, 1 to 6>
-
-<required trailer, if any>
 ```
+
+No co-author or AI trailer at the end.
 
 Small change: title only. Don't list files the diff already shows; say what they are for.
 
@@ -30,7 +30,7 @@ how i checked it
 - <what was actually run or looked at; say plainly if something wasn't checked>
 ```
 
-Keep any footer the session requires.
+No "Generated with Claude Code" or other AI footer.
 
 ## LinkedIn post
 
