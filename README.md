@@ -36,7 +36,8 @@ no tricks like look-alike letters, hidden characters or fake typos. detectors ch
 1. copy this folder into `~/.claude/skills/rhumanize`
 2. run `node extract_voice.js` in it (needs node). it reads only the messages you typed from `~/.claude/projects` and writes `voice_stats.md` and `voice_samples.md`. those stay on your computer and are in `.gitignore`
 3. type `/rhumanize learn` in claude code and it rewrites `voice.md` from them
-4. after that it kicks in by itself whenever claude writes a commit or post for you, or run `/rhumanize <text>` to rewrite something
+4. after that it kicks in by itself whenever claude types anything for you: commits, PRs, issues, docs, posts, emails, messages, form answers. not for claude's own replies to you. or run `/rhumanize <text>` to rewrite something
+   - to make it stick in every session, i also put one line in `~/.claude/CLAUDE.md` saying to load rhumanize whenever claude types something for me
 5. optional: add `trigger.js` as a UserPromptSubmit hook in `~/.claude/settings.json` so just saying "humanise" in chat loads the skill every time:
 
 ```json

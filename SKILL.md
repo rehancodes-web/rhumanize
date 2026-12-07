@@ -1,11 +1,17 @@
 ---
 name: rhumanize
-description: Write anything that goes out under the user's name (GitHub commit messages, PR titles and descriptions, release notes, LinkedIn posts, emails, replies) so it reads like they typed it themselves, in their own vocab learned from chat, as a real summary of the work. Use every time Claude writes a commit, PR or post for the user, or when they type /rhumanize or say "humanise", "humanize", "make it sound like me" or "make it sound human" in chat. "/rhumanize learn" rebuilds the voice profile from their chats.
+description: Run this whenever Claude has to type something for the user, meaning any text they will send, post, publish, commit, submit or sign as their own, even if they don't ask for it. That covers commit messages, PR titles and descriptions, issues, review comments, release notes, READMEs and project docs, LinkedIn and X posts, emails, messages and DMs, form answers, bios, cover letters. Makes it read like they typed it, in their own vocab learned from chat, as a real summary of the work. Also when they type /rhumanize or say "humanise", "humanize", "make it sound like me" or "make it sound human". Not for Claude's own chat replies to the user. "/rhumanize learn" rebuilds the voice profile from their chats.
 ---
 
 # rhumanize
 
 Make text under the user's name read like they wrote it. The goal is that a reader, or an AI detector, sees what it actually is: the user's own words about their own work.
+
+## When it runs
+
+Every time Claude types something for the user, without being asked: anything another person will read as coming from them. Commits, PRs, issues, review comments, release notes, READMEs, docs written as them, posts, emails, messages, form fields, bios, applications. If in doubt whether text goes out under their name, run it.
+
+It does not run for Claude's own replies in chat, code itself, or documents that are clearly Claude's work, such as a report Claude was asked to write in its own voice.
 
 Files next to this one:
 - `voice.md`: the user's voice profile. Read it every time.
