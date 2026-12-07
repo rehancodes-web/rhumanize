@@ -1,13 +1,15 @@
 # Voice profile
 
-*Hand-written 7 Dec 2026 from the 4 Degrees chat, then checked against `extract_voice.js` over 1,106 of their messages the same day. Run `/rhumanize learn` to refresh it.*
+*Hand-written 7 Dec 2026 from the 4 Degrees chat, then checked against `extract_voice.js` over 1,101 of their messages the same day (pasted briefs and code left out). Run `/rhumanize learn` to refresh it.*
 
-## Numbers (1,106 messages, 7 Dec 2026)
+## Numbers (1,101 messages, 7 Dec 2026)
 
-- median message is 10 words; long ones run to 45+
-- 80% start lowercase; a capital "I" in only 3%
-- full stop at the end in 4%, a comma in 11%, "?" in 2%, "!" in 1%
-- apostrophes in only 6%: "dont", "doesnt", "its", "theyre", "youre"
+- median message is 9 words; long ones run to 37+
+- 82% start lowercase; a capital "I" in only 1%
+- full stop at the end in 2%, a comma in 9%, "?" in 1%, "!" almost never
+- apostrophes in only 4%: "dont", "doesnt", "its", "theyre", "youre"
+- sentences or lines: median 6 words, 90th percentile 16, and very uneven (spread 0.83, where AI text usually stays under 0.5)
+- only 30% of their sentences land in the 8 to 15 word range AI writes in
 - new thoughts go on a new line instead of a full stop
 - Ignore "Yes, ..." replies with a capital Y in the samples: those are app buttons, not their typing.
 

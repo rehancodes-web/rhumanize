@@ -1,6 +1,6 @@
 // rhumanize · pull the user's own typed messages out of the Claude Code transcripts.
 // Reads ~/.claude/projects/**/*.jsonl, keeps only text the user typed (no tool results, pasted text,
-// slash-command output or system text), and writes voice_stats.md and voice_samples.md next to this file.
+// slash-command output or system text), and writes voice_stats.md, voice_samples.md and voice_profile.json (numbers only, read by check.js) next to this file.
 // Everything stays on this computer.  Run: node extract_voice.js [maxSamples]
 const fs = require('fs'), path = require('path'), os = require('os');
 const ROOT = path.join(os.homedir(), '.claude', 'projects');
@@ -33,7 +33,10 @@ for (const f of jsonlFiles(ROOT)) {
   }
 }
 msgs.sort((a, b) => (a.at < b.at ? -1 : 1));
-const seen = new Set(), uniq = msgs.filter(m => !seen.has(m.t) && seen.add(m.t));
+const seen = new Set();
+// drop pasted briefs and code: they aren't how the user types
+const pasted = t => /```|^#+ /m.test(t) || (t.match(/\S+/g) || []).length > 250;
+const uniq = msgs.filter(m => !pasted(m.t) && !seen.has(m.t) && seen.add(m.t));
 
 const STOP = new Set('the a an and or to of in on for it is be i you me my it that this with at as so do can just all now then them they are was its im if from by not your but have will what make put also'.split(' '));
 const words = uniq.flatMap(m => m.t.match(/[A-Za-z']+/g) || []);
@@ -46,6 +49,24 @@ const n = uniq.length || 1;
 const pct = f => Math.round(100 * uniq.filter(f).length / n) + '%';
 const lens = uniq.map(m => (m.t.match(/\S+/g) || []).length).sort((a, b) => a - b);
 
+// sentence structure: split on new lines and sentence ends, the way the user breaks up thoughts
+const { segments, structure } = require('./structure');
+const st = structure(uniq.flatMap(m => segments(m.t)));
+const share = f => uniq.filter(f).length / n;
+const profile = {
+  made: new Date().toISOString().slice(0, 10),
+  messages: uniq.length,
+  lowercaseStart: share(m => /^[a-z]/.test(m.t)),
+  capitalI: share(m => /\bI\b/.test(m.t)),
+  fullStopEnd: share(m => /\.\s*$/.test(m.t)),
+  apostrophe: share(m => /'/.test(m.t)),
+  segmentWords: { median: st.median, p90: st.p90 },
+  spread: st.spread,
+  tidyShare: st.tidyShare,
+  joinersPer100: 100 * words.filter(w => /^(and|so|then|like)$/i.test(w)).length / (words.length || 1),
+};
+fs.writeFileSync(path.join(__dirname, 'voice_profile.json'), JSON.stringify(profile, null, 2) + '\n');
+
 const stats = `# Voice stats (made by extract_voice.js, ${new Date().toISOString().slice(0, 10)})
 
 - messages: ${uniq.length} from ${ROOT}
@@ -56,6 +77,10 @@ const stats = `# Voice stats (made by extract_voice.js, ${new Date().toISOString
 - contain a comma: ${pct(m => m.t.includes(','))}
 - contain "?": ${pct(m => m.t.includes('?'))} · "!": ${pct(m => m.t.includes('!'))}
 - contain an apostrophe: ${pct(m => /'/.test(m.t))}
+- words per sentence or line: median ${st.median}, 90th percentile ${st.p90}
+- spread of sentence lengths: ${st.spread.toFixed(2)} (people bounce around; AI text usually stays under 0.5)
+- sentences of 8 to 15 words, where AI sits: ${Math.round(100 * st.tidyShare)}%
+- "and" / "so" / "then" / "like" per 100 words: ${profile.joinersPer100.toFixed(1)}
 
 ## Words typed in CAPS
 ${Object.entries(capsWords).sort((a, b) => b[1] - a[1]).slice(0, 30).map(([w, c]) => `${w} (${c})`).join(' · ') || 'none'}
@@ -66,4 +91,4 @@ ${top.map(([w, c]) => `${w} (${c})`).join(' · ')}
 fs.writeFileSync(path.join(__dirname, 'voice_stats.md'), stats);
 fs.writeFileSync(path.join(__dirname, 'voice_samples.md'),
   `# Latest ${Math.min(MAX, uniq.length)} messages the user typed\n\n` + uniq.slice(-MAX).map(m => '- ' + m.t.replace(/\s*\n\s*/g, ' / ').slice(0, 600)).join('\n') + '\n');
-console.log(`messages ${uniq.length} · wrote voice_stats.md and voice_samples.md`);
+console.log(`messages ${uniq.length} · wrote voice_stats.md, voice_samples.md and voice_profile.json`);

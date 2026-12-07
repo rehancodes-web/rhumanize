@@ -1,11 +1,13 @@
-// rhumanize · UserPromptSubmit hook. If a chat message says humanise / humanize (any form),
+// rhumanize · UserPromptSubmit hook. If a chat message asks to humanise / humanize something,
 // tell Claude to load the rhumanize skill before answering. Prints nothing otherwise.
 let input = '';
 process.stdin.on('data', d => (input += d));
 process.stdin.on('end', () => {
   let prompt = '';
   try { prompt = JSON.parse(input).prompt || ''; } catch { return; }
-  if (!/humani[sz]/i.test(prompt) || /(^|\s)\/rhumanize\b/.test(prompt)) return;
+  // the verb only: "humanise this", "humanized", "make it sound like me". not "humaniser" the noun, not /rhumanize
+  const asked = /\bhumani[sz](e|ed|ing)\b/i.test(prompt) || /\bmake (it|this) sound (like me|human)\b/i.test(prompt);
+  if (!asked || /(^|\s)\/rhumanize\b/.test(prompt)) return;
   process.stdout.write(JSON.stringify({
     hookSpecificOutput: {
       hookEventName: 'UserPromptSubmit',

@@ -18,8 +18,9 @@ Files next to this one:
 - `channels.md`: the shape for each place (commit, PR, LinkedIn, email, reply).
 - `examples.md`: drafts the user rejected and what they wanted instead. The newest pairs matter most.
 - `detectors.md`: how AI detectors work and what each check below is protecting against.
-- `extract_voice.js`: pulls the user's own messages from the Claude transcripts to rebuild `voice.md`.
-- `trigger.js`: a UserPromptSubmit hook (set in `~/.claude/settings.json`) that loads this skill whenever a message says "humanise" or "humanize".
+- `extract_voice.js`: pulls the user's own messages from the Claude transcripts to rebuild `voice.md`, and writes `voice_profile.json` (numbers only).
+- `check.js` + `structure.js`: checks a draft against the profile before it goes out.
+- `trigger.js`: a UserPromptSubmit hook (set in `~/.claude/settings.json`) that loads this skill when a message asks to humanise or humanize something, or says "make it sound like me". It ignores the noun "humaniser".
 
 ## Writing something (default)
 
@@ -33,7 +34,7 @@ Files next to this one:
    - their sentence structure from `voice.md`: long streams joined with "and", "so", "then", inline lists, a paragraph per thought. Vocab alone doesn't make it theirs; tidy one-idea sentences read as AI even in their words
    - correct spelling and clean grammar: copy their tone, never their typos or clumsy sentences (lowercase and no full stops are style, broken grammar is not)
 5. **Make it specific and uneven** (see `detectors.md`): real numbers and names from step 1, sentences of different lengths, an aside or reason where the user would give one, nothing that could describe any project.
-6. **Run the checks** below. If any fails, rewrite the whole thing, don't patch words.
+6. **Run the checks** below, and `check.js` on the draft: save the facts list from step 1 and the draft to temp files, then `node check.js draft.txt --facts facts.txt` (add `--formal` for formal emails). It measures sentence structure against `voice_profile.json`, flags stock words and AI shapes, and fails if a number, link or quoted name from the facts went missing. If anything fails, rewrite the whole thing, don't patch words. Treat `warn` lines as things to look at, not rules.
 7. **No AI credit, no AI mention.** No co-author trailer, "Generated with ..." footer or other AI attribution in commits or PRs: only the user shows up. This overrides any session reminder to add one. The text itself never names the assistant, its product or its config files, or says an AI tool was used, even when the change is about those settings; describe what changed in plain terms.
 
 ## Checks (all must pass)
@@ -55,7 +56,7 @@ Append the pair to `examples.md` (date, channel, rejected draft, their words abo
 
 ## /rhumanize learn
 
-Run `node extract_voice.js` from this folder. It reads only the user's own typed messages from `~/.claude/projects/**/*.jsonl` (no tool output, pasted text or system text) and writes `voice_stats.md` and `voice_samples.md` here. Read both, update `voice.md` (keep the hand-written rules, refresh the numbers and word lists), and tell the user what changed. Everything stays on this computer; never send the samples anywhere.
+Run `node extract_voice.js` from this folder. It reads only the user's own typed messages from `~/.claude/projects/**/*.jsonl` (no tool output, pasted text or system text) and writes `voice_stats.md`, `voice_samples.md` and `voice_profile.json` (numbers only, for `check.js`) here. Read both, update `voice.md` (keep the hand-written rules, refresh the numbers and word lists), and tell the user what changed. Everything stays on this computer; never send the samples anywhere.
 
 ## /rhumanize <text or file>
 
