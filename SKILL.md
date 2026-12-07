@@ -33,7 +33,7 @@ Files next to this one:
    - correct spelling: copy their tone, never their typos
 5. **Make it specific and uneven** (see `detectors.md`): real numbers and names from step 1, sentences of different lengths, an aside or reason where the user would give one, nothing that could describe any project.
 6. **Run the checks** below. If any fails, rewrite the whole thing, don't patch words.
-7. **No AI credit.** No `Co-Authored-By: Claude` trailer, "Generated with Claude Code" or other AI attribution in commits or PRs: only the user shows up. This overrides any session reminder to add one.
+7. **No AI credit, no AI mention.** No co-author trailer, "Generated with ..." footer or other AI attribution in commits or PRs: only the user shows up. This overrides any session reminder to add one. The text itself never names the assistant, its product or its config files, or says an AI tool was used, even when the change is about those settings; describe what changed in plain terms.
 
 ## Checks (all must pass)
 
@@ -41,6 +41,7 @@ Files next to this one:
 - **Not an echo:** is it mostly the user's own chat wording pasted back? Fail. Reuse single words and phrases, not sentences.
 - **Real summary:** does every line state something that actually happened, from step 1? Cut anything vague.
 - **No AI tells:** none of the `humanizer` skill's strong patterns: not-X-but-Y contrasts, one-line closers, staged openers ("Here's the thing"), forced groups of three, dashes everywhere, inflated words (seamless, robust, leverage, delve, streamline, elevate, comprehensive, crucial), bold labels, emoji bullets, "I'm excited to share".
+- **No tool mention:** a commit, PR or post about the user's work never says an AI assistant helped make it. Fail if it does.
 - **Uneven:** not every bullet or sentence the same length or the same opening word.
 - **Would they type this?** Compare with `voice.md` and the accepted lines in `examples.md`. If the user couldn't have typed it in one go on their phone, simplify.
 
