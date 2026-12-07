@@ -53,3 +53,5 @@ added a4 cutting sheets for all 3 card sizes
 **Hook rejected:** "everything AI writes for you sounds like AI wrote it" ("the first line sounds kinda weird"). Saying "AI" twice in one line reads clunky. **Lesson:** hooks should sound like something they'd actually say out loud.
 
 **Accepted hook:** "ever read a message and just knew chatgpt wrote it / everyone reading yours knows too", followed by the everyday problem, then "i had the same problem so i fixed it".
+
+**Line rejected:** "\"i hope this message finds you well\" and a dash in every sentence give it away" ("dont make grammatical mistakes like that tho"). **Lesson:** casual is fine, clumsy grammar isn't. Every sentence must read cleanly; no quote-as-subject constructions.

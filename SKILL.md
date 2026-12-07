@@ -30,7 +30,7 @@ Files next to this one:
    - first person or no subject, past tense for done work ("added", "made", "fixed")
    - no "you", "i want", "so i can", "make sure", or orders; nothing that only makes sense addressed to an assistant
    - their casing, punctuation habits, words and emphasis style from `voice.md`
-   - correct spelling: copy their tone, never their typos
+   - correct spelling and clean grammar: copy their tone, never their typos or clumsy sentences (lowercase and no full stops are style, broken grammar is not)
 5. **Make it specific and uneven** (see `detectors.md`): real numbers and names from step 1, sentences of different lengths, an aside or reason where the user would give one, nothing that could describe any project.
 6. **Run the checks** below. If any fails, rewrite the whole thing, don't patch words.
 7. **No AI credit, no AI mention.** No co-author trailer, "Generated with ..." footer or other AI attribution in commits or PRs: only the user shows up. This overrides any session reminder to add one. The text itself never names the assistant, its product or its config files, or says an AI tool was used, even when the change is about those settings; describe what changed in plain terms.
