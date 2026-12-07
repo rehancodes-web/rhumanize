@@ -29,6 +29,7 @@ no tricks like look-alike letters, hidden characters or fake typos. detectors ch
 | `examples.md` | rejected drafts and what i actually wanted |
 | `detectors.md` | how AI detectors work |
 | `extract_voice.js` | pulls your own typed messages out of your claude code chats to build the profile |
+| `trigger.js` | hook that loads the skill whenever a message says humanise or humanize |
 
 ## using it
 
@@ -36,6 +37,15 @@ no tricks like look-alike letters, hidden characters or fake typos. detectors ch
 2. run `node extract_voice.js` in it (needs node). it reads only the messages you typed from `~/.claude/projects` and writes `voice_stats.md` and `voice_samples.md`. those stay on your computer and are in `.gitignore`
 3. type `/rhumanize learn` in claude code and it rewrites `voice.md` from them
 4. after that it kicks in by itself whenever claude writes a commit or post for you, or run `/rhumanize <text>` to rewrite something
+5. optional: add `trigger.js` as a UserPromptSubmit hook in `~/.claude/settings.json` so just saying "humanise" in chat loads the skill every time:
+
+```json
+"hooks": {
+  "UserPromptSubmit": [
+    { "hooks": [ { "type": "command", "command": "node \"<path to>/rhumanize/trigger.js\"", "timeout": 5 } ] }
+  ]
+}
+```
 
 `voice.md` and `examples.md` in here are mine, built from about 1,100 of my messages. replace them with yours or itll write like me
 

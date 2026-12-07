@@ -1,6 +1,6 @@
 ---
 name: rhumanize
-description: Write anything that goes out under the user's name (GitHub commit messages, PR titles and descriptions, release notes, LinkedIn posts, emails, replies) so it reads like they typed it themselves, in their own vocab learned from chat, as a real summary of the work. Use every time Claude writes a commit, PR or post for the user, or when they type /rhumanize. "/rhumanize learn" rebuilds the voice profile from their chats.
+description: Write anything that goes out under the user's name (GitHub commit messages, PR titles and descriptions, release notes, LinkedIn posts, emails, replies) so it reads like they typed it themselves, in their own vocab learned from chat, as a real summary of the work. Use every time Claude writes a commit, PR or post for the user, or when they type /rhumanize or say "humanise", "humanize", "make it sound like me" or "make it sound human" in chat. "/rhumanize learn" rebuilds the voice profile from their chats.
 ---
 
 # rhumanize
@@ -13,6 +13,7 @@ Files next to this one:
 - `examples.md`: drafts the user rejected and what they wanted instead. The newest pairs matter most.
 - `detectors.md`: how AI detectors work and what each check below is protecting against.
 - `extract_voice.js`: pulls the user's own messages from the Claude transcripts to rebuild `voice.md`.
+- `trigger.js`: a UserPromptSubmit hook (set in `~/.claude/settings.json`) that loads this skill whenever a message says "humanise" or "humanize".
 
 ## Writing something (default)
 
