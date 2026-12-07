@@ -35,3 +35,13 @@ added a4 cutting sheets for all 3 card sizes
 - re-exported all the print files and the component book, no design changes
 ```
 **Lesson:** their words, not their request sentences. A commit is a log of what got done.
+
+---
+
+## 7 Dec 2026 · linkedin · rhumanize launch post
+
+**Rejected:** opened with "made a skill that writes my commit messages the way i actually type" and was all about commits.
+
+**What was wrong (their words):** "not commits / i want a broader target / where this skill could be used a lot more kinda stuff / then write the linkedin post with hooks as well"
+
+**Lesson:** aim posts at everyone who has the problem, not the user's niche. Open with a hook line in their voice, and give hook options.

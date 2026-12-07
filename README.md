@@ -1,15 +1,27 @@
 # rhumanize
 
-a skill that makes chatgpt or claude write my commits, PRs, linkedin posts and emails the way i actually type them
+a skill that makes chatgpt or claude write like you instead of like chatgpt or claude
 
-i kept getting commit messages from chatgpt or claude that sounded nothing like me, and when i asked for my own words it just pasted my prompt back as the commit. so i made this
+anything they write for you gives itself away in the first line. "i hope this message finds you well", "excited to share", "delve", a dash in every sentence. people can tell, and it doesnt sound like you anyway. when i asked for my own words it just pasted my prompt back at me. so i made this
+
+## where its useful
+
+pretty much anywhere something goes out with your name on it
+
+- emails, to a teacher, a client, a company, a printer, anyone
+- linkedin and X posts, captions, bios
+- cover letters and job applications (where using AI is allowed)
+- whatsapp, slack and discord replies
+- cold DMs and outreach
+- product descriptions, newsletters, blog posts
+- READMEs, docs, PRs and commit messages if you code
 
 ## what it does
 
-- reads what actually changed first (the diff, the files, the task) and writes from those facts, never from my last chat reply
-- writes it as me logging the work, not me asking chatgpt or claude for stuff, so no "i want you to" or "so i can" in a commit
-- uses my voice profile in `voice.md`: lowercase, barely any punctuation, a new line instead of a full stop, words like "stuff" and "blah blah"
-- has a shape for each place in `channels.md` (commit, PR, linkedin, email, chat reply)
+- starts from the real facts (what happened, the details, the numbers) and writes from those, never from your last chat reply
+- writes it as you telling someone, not you asking chatgpt or claude for stuff, so no "i want you to" or "so i can" in an email or post
+- uses a voice profile in `voice.md` built from your own messages. mine is lowercase, barely any punctuation, a new line instead of a full stop, words like "stuff" and "blah blah"
+- has a shape for each place in `channels.md` (linkedin with a proper hook, email, chat reply, PR, commit)
 - runs checks before anything goes out: does it read like a prompt, is it just my words pasted back, any stock AI phrases like "seamless" or "excited to share"
 - every time i say "rewrite", the bad draft and the one i wanted get saved in `examples.md` so it doesnt make the same mistake twice
 
@@ -38,7 +50,7 @@ the full setup with the hook and auto-learning is for claude code, since thats w
 1. copy this folder into `~/.claude/skills/rhumanize`
 2. run `node extract_voice.js` in it (needs node). it reads only the messages you typed from `~/.claude/projects` and writes `voice_stats.md` and `voice_samples.md`. those stay on your computer and are in `.gitignore`
 3. type `/rhumanize learn` and it rewrites `voice.md` from them
-4. after that it kicks in by itself whenever something gets typed for you: commits, PRs, issues, docs, posts, emails, messages, form answers. not for replies to you in chat. or run `/rhumanize <text>` to rewrite something
+4. after that it kicks in by itself whenever something gets typed for you: emails, posts, messages, cover letters, form answers, docs, PRs, commits. not for replies to you in chat. or run `/rhumanize <text>` to rewrite something
    - to make it stick in every session, i also put one line in `~/.claude/CLAUDE.md` saying to load rhumanize whenever something gets typed for me
 5. optional: add `trigger.js` as a UserPromptSubmit hook in `~/.claude/settings.json` so just saying "humanise" in chat loads the skill every time:
 

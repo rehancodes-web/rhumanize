@@ -34,7 +34,8 @@ No "Generated with Claude Code" or other AI footer.
 
 ## LinkedIn post
 
-- Open with the thing itself, a result or a moment ("finally got the cards for my board game printing at the right size"), never a hook line like "Here's what I learned".
+- Open with a hook in their voice: one lowercase line a stranger relates to or wants to argue with (a common annoyance, a surprising number, a moment), then the thing itself on the next line. Never a stock hook like "Here's what I learned" or "Let that sink in". Offer 2 or 3 hook options above the draft.
+- Aim it wide: who else has this problem, not only the user's own niche (for a tool, list the everyday places it's useful).
 - 3 to 8 short lines, each its own paragraph, lowercase like their chat unless they ask for normal caps.
 - One real detail a stranger wouldn't guess (a number, a mistake, what broke).
 - End on what's next or a plain question, not a moral or lesson.
