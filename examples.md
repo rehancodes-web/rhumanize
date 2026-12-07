@@ -45,3 +45,7 @@ added a4 cutting sheets for all 3 card sizes
 **What was wrong (their words):** "not commits / i want a broader target / where this skill could be used a lot more kinda stuff / then write the linkedin post with hooks as well"
 
 **Lesson:** aim posts at everyone who has the problem, not the user's niche. Open with a hook line in their voice, and give hook options.
+
+**Follow-up (same post):** "use hook 2 and i want it to be more like telling them a problem that they face everyday and that i solved it"
+
+**Lesson:** for posts about something they made: hook, then the reader's everyday problem in a few lines, then "i had it too so i fixed it", then what it is. Problem first, product second.
