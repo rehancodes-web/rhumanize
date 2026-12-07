@@ -110,3 +110,25 @@ its free on github if anyone wants to try it with their own messages
 github.com/rehancodes-web/rhumanize
 ```
 **Lesson:** one thought per line like their chat, say what happened, features as "the part i like the most", no explaining, no stats, no detector talk.
+
+---
+
+## 7 Dec 2026 · linkedin · marketing version
+
+**What they asked:** "write the linkedin post linkedin specific like how i would market something i made / target issues that people actually face with the solution we offer"
+
+**Flagged on isgen:** three parallel problem lines ("your cover letter sounds like every other cover letter and your linkedin post sounds like ...") at 43%, then the product pitched to "you" ("it learns how you actually type ... writes for you") at 52%.
+
+**Passed (isgen 0%, ZeroGPT 0%):** reader's problem in "you" with the list inline, product in "i":
+```
+ever asked chatgpt to write one email and it starts with "i hope this message finds you well"
+and then you end up rewriting the whole thing anyway
+
+if you use ai to write stuff you probably know this
+cover letters and linkedin posts and even whatsapp replies all come out sounding like the same person
+and telling it to make it sound like you doesnt help since it has no idea how you type
+
+i had the same problem with the github summaries for a board game im making so i made a skill called rhumanize
+...
+```
+**Lesson:** problem as "you", solution as "i". No parallel lists, no pitching.
