@@ -40,6 +40,7 @@ No "Generated with Claude Code" or other AI footer.
 - Tell what happened, in the order it happened, like they'd tell a friend. No explaining or analysing, no "it wasnt X, it was Y", no study stats, no lines about AI detectors or scores. Each of those got the post flagged in testing, even in their words.
 - Features go in as what they like about it ("the part i like the most is ..."), not as pitch lines.
 - Marketing something they made: open on the reader's everyday problem in "you" ("ever asked chatgpt to write one email and ..."), list the problems inline with "and", not three parallel "your X sounds like ..." lines. Then switch to "i" for the product: what they made, what it does for them. Pitching the product to "you" ("learns how you type", "writes for you") got 52% AI on isgen; the same lines about "me" got 0%.
+- "How its different" goes in as what they like about it compared to the others ("what i like about it compared to the humaniser sites is ..."), a few short lines. A comparison list (sites do X, grammarly does Y, mine does Z) got 100% on ZeroGPT; told as what they like it scored 12% on ZeroGPT and 0% on isgen. Never mention detectors in it.
 - Don't follow the stock arc of hook, problem, fix, three features, question.
 - Run `check.js` and, if they want detector scores, test the post and log the scores in `detectors.md`.
 - One real detail a stranger wouldn't guess (a number, a mistake, what broke).

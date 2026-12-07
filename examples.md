@@ -132,3 +132,20 @@ i had the same problem with the github summaries for a board game im making so i
 ...
 ```
 **Lesson:** problem as "you", solution as "i". No parallel lists, no pitching.
+
+---
+
+## 7 Dec 2026 · linkedin · problems / solution / how its different
+
+**What they asked:** "what problems they face everyday / how we solve it / how we are different"
+
+**Flagged (ZeroGPT 100%):** the different part as a comparison list: "most humaniser sites just swap words around till a detector stops flagging it ... grammarly and chatgpt have a write in my style thing now too but that all stays inside their apps / mine learns from every message i typed ...". Still 100% with the detector phrase taken out.
+
+**Passed (ZeroGPT 12%, isgen 0%):**
+```
+what i like about it compared to the humaniser sites is it actually sounds like me since it learned from my own messages
+and when something sounds off i just say rewrite and it remembers what was wrong so it doesnt do it again
+its just text files on my computer so i can open them and change whatever
+also its free
+```
+**Lesson:** the difference as what they like, not a side-by-side.
