@@ -87,6 +87,48 @@ const lastLine = segments(draft).pop() || '';
 if (/\?\s*$/.test(lastLine) && /\b(what|anyone|would you|have you|do you|thoughts|agree)\b/i.test(lastLine))
   res('warn', 'ending', `ends on a stock engagement question: "${lastLine.trim()}"`);
 
+// ---------- what pushed scores up in testing (rules.md has the numbers) ----------
+const lines = draft.split('\n').map(l => l.trim());
+const quote = m => `"${m.trim().slice(0, 70)}"`;
+const CONTENT = [
+  [/\b(turns out|the reason (is|was|why)|which is (why|how|just)|that'?s (why|because)|this is (why|because)|it was how|thats how it works|the way it works)\b[^\n]*/i, 'explaining (rule 1): say what happened, cut the why'],
+  [/\b(it |that |this )?(was ?n'?t|is ?n'?t|was not|is not) [^.\n,]{1,40}, (it|that|this) ?('?s|was|is)\b[^\n]*/i, 'it wasnt X, it was Y (rule 2)'],
+  [/\b(a (new )?study|studies (show|found)|research(ers)? (found|shows|says)|according to|a survey|\d+(\.\d+)?(%| percent) of (the )?(people|users|documents|companies|readers))\b[^\n]*/i, 'study or stat (rule 3): keep it for the readme'],
+  [/\b(ai detectors?|detectors?|zerogpt|gptzero|turnitin|originality\.ai|isgen|copyleaks|pangram|flagg(ed|ing) (it|as)|\d+% ai\b|ai score)[^\n]*/i, 'detector talk (rule 4): lines about detector scores took 5 of 5 posts to 100% on ZeroGPT'],
+];
+for (const [re, name] of CONTENT) { const m = draft.match(re); if (m) res('warn', 'content', `${name}: ${quote(m[0])}`); }
+
+// rule 6: product pitched to "you"
+const pitched = lines.filter(l => /^(and |then |so )?(anything )?it( also)? \w+/i.test(l) && /\b(you|your)\b/i.test(l));
+if (pitched.length >= 2) res('warn', 'content', `product pitched to "you" (rule 6), say it about yourself: ${quote(pitched[0])}`);
+
+// rule 7: side-by-side comparison
+const RIVAL = /^(most |other |the other |all the |some )?(\w+ )?(humani[sz]er|grammarly|chatgpt|quillbot|undetectable|tools?|sites?|apps?)\b|^(mine|ours|our one|this one)\b/i;
+for (const p of draft.split(/\n\s*\n/)) {
+  const hits = p.split('\n').filter(l => RIVAL.test(l.trim()));
+  if (hits.length >= 2) { res('warn', 'content', `side-by-side comparison (rule 7), say what you like about yours instead: ${quote(hits[0])}`); break; }
+}
+
+// rule 8: matching parallel lines
+const yourX = (draft.match(/\byour \w+(?: \w+)? (sounds|looks|reads|comes out|feels) like/gi) || []).length;
+if (yourX >= 2) res('warn', 'shape', `${yourX} matching "your X sounds like" bits (rule 8), string them together with "and"`);
+const SKIP_START = /^(and|so|then|i|like|but|or)$/i;
+for (let i = 0; i + 2 < lines.length; i++) {
+  const w = lines.slice(i, i + 3).map(l => (l.match(/^[a-z']+/i) || [''])[0].toLowerCase());
+  if (w[0] && !SKIP_START.test(w[0]) && w[0] === w[1] && w[1] === w[2]) { res('warn', 'shape', `3 lines in a row start with "${w[0]}" (rule 8)`); break; }
+}
+
+// rule 12: words the user never types, read from voice.md
+try {
+  const v = fs.readFileSync(path.join(__dirname, 'voice.md'), 'utf8');
+  const m = v.match(/Words they never type:([^\n]+)/i);
+  if (m) {
+    const never = m[1].split(/[,.]/).map(s => s.trim()).filter(s => s && !/\(/.test(s));
+    const used = never.filter(w => new RegExp(`\\b${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(draft));
+    if (used.length) res('warn', 'words', `words you never type (rule 12): ${used.join(', ')}`);
+  }
+} catch {}
+
 // ---------- facts: humanisers drop numbers and names, this one shouldn't ----------
 const factsFile = opt('--facts');
 if (factsFile) {

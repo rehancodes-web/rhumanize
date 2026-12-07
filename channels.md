@@ -34,6 +34,8 @@ No "Generated with Claude Code" or other AI footer.
 
 ## LinkedIn post
 
+Read `rules.md` first: it has every habit that pushed scores up in testing and what to do instead.
+
 - Open with a hook in their voice: one lowercase line a stranger relates to or wants to argue with (a common annoyance, a surprising number, a moment), then the thing itself on the next line. Never a stock hook like "Here's what I learned" or "Let that sink in". Offer 2 or 3 hook options above the draft.
 - Aim it wide: who else has this problem, not only the user's own niche (for a tool, list the everyday places it's useful).
 - Lay it out the way they type (see "Sentence structure" in `voice.md`): one thought per line, uneven line lengths, fragments are fine, blank line between parts. Lowercase like their chat unless they ask for normal caps.

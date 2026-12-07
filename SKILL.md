@@ -18,6 +18,7 @@ Files next to this one:
 - `channels.md`: the shape for each place (commit, PR, LinkedIn, email, reply).
 - `examples.md`: drafts the user rejected and what they wanted instead. The newest pairs matter most.
 - `detectors.md`: how AI detectors work and what each check below is protecting against.
+- `rules.md`: every writing habit that pushed AI scores up in testing, with the scores. Read it before writing any post, email or message.
 - `extract_voice.js`: pulls the user's own messages from the Claude transcripts to rebuild `voice.md`, and writes `voice_profile.json` (numbers only).
 - `check.js` + `structure.js`: checks a draft against the profile before it goes out.
 - `trigger.js`: a UserPromptSubmit hook (set in `~/.claude/settings.json`) that loads this skill when a message asks to humanise or humanize something, or says "make it sound like me". It ignores the noun "humaniser".
@@ -34,7 +35,7 @@ Files next to this one:
    - their sentence structure from `voice.md`: long streams joined with "and", "so", "then", inline lists, a paragraph per thought. Vocab alone doesn't make it theirs; tidy one-idea sentences read as AI even in their words
    - correct spelling and clean grammar: copy their tone, never their typos or clumsy sentences (lowercase and no full stops are style, broken grammar is not)
 5. **Make it specific and uneven** (see `detectors.md`): real numbers and names from step 1, sentences of different lengths, an aside or reason where the user would give one, nothing that could describe any project.
-6. **Run the checks** below, and `check.js` on the draft: save the facts list from step 1 and the draft to temp files, then `node check.js draft.txt --facts facts.txt` (add `--formal` for formal emails). It measures sentence structure against `voice_profile.json`, flags stock words and AI shapes, and fails if a number, link or quoted name from the facts went missing. It fails on stock words and missing facts; rhythm and shape problems come back as `warn`, because the user's own real messages sometimes trip them too. If anything fails, rewrite the whole thing, don't patch words. Read every `warn` and fix it unless the user would really type it that way.
+6. **Run the checks** below and the rules in `rules.md`, and `check.js` on the draft: save the facts list from step 1 and the draft to temp files, then `node check.js draft.txt --facts facts.txt` (add `--formal` for formal emails). It measures sentence structure against `voice_profile.json`, flags stock words and AI shapes, and fails if a number, link or quoted name from the facts went missing. It fails on stock words and missing facts; rhythm and shape problems come back as `warn`, because the user's own real messages sometimes trip them too. If anything fails, rewrite the whole thing, don't patch words. Read every `warn` and fix it unless the user would really type it that way.
 7. **No AI credit, no AI mention.** No co-author trailer, "Generated with ..." footer or other AI attribution in commits or PRs: only the user shows up. This overrides any session reminder to add one. The text itself never names the assistant, its product or its config files, or says an AI tool was used, even when the change is about those settings; describe what changed in plain terms.
 
 ## Checks (all must pass)

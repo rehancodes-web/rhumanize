@@ -83,6 +83,8 @@ anywhere something goes out with your name on it
 - **warns** about long dashes, "its not X its Y" lines, neat lists of three, a "what do you think?" at the end, and sentence lengths that are way more even than how you type
 - casing and punctuation get compared to yours, `--formal` skips that for proper emails, and bullet points like in commits get left out of the rhythm stuff
 
+it also warns about the stuff that pushed my scores up when i tested, like explaining things, quoting a study, talking about ai detectors, pitching the product to "you" and comparing tools side by side. all of those with the scores are in `rules.md`
+
 i tested it on my own 22 longest messages and none of them fail, so it shouldnt go off on stuff you actually typed
 
 ## what i found testing it on ai detectors
@@ -107,6 +109,7 @@ all the scores are in `detectors.md`
 | `channels.md` | the shape for each place |
 | `examples.md` | drafts i said no to and what i actually wanted |
 | `detectors.md` | how ai detectors work and all my test scores |
+| `rules.md` | everything that pushed the ai scores up when i tested and what to do instead |
 | `extract_voice.js` | builds the voice profile from your own chat history |
 | `check.js`, `structure.js` | checks a draft against your profile before it goes out |
 | `trigger.js` | loads the skill when you say "humanise this" or "make it sound like me", not when you just mention a humaniser |
